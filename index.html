@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="NUST Zimbabwe Campus Navigation Guide - Find directions and distances between buildings">
+    <title>NUST Campus Navigation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img id="nust-logo" src="nust-logo.png" alt="NUST Logo" onerror="this.style.display='none'" />
+            <h1>NUST Campus Navigation</h1>
+            <p>Find your way around campus with Dijkstra's Algorithm Chatbot</p>
+        </div>
+
+        <div class="chat-container">
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot">
+                    <strong>NUST Navigator:</strong> Hello! I'm here to help you navigate the NUST campus. What's your name?
+                </div>
+            </div>
+
+            <div id="name-input" class="input-area">
+                <input type="text" id="name-field" class="input-field" placeholder="Enter your name" maxlength="50">
+                <button id="name-submit" class="btn btn-primary">Submit</button>
+            </div>
+
+            <div id="location-selection" class="hidden">
+                <div class="message bot">
+                    <strong>NUST Navigator:</strong> Nice to meet you, <span id="user-name"></span>! Where are you currently located?
+                </div>
+                <div id="current-location-grid" class="location-grid"></div>
+            </div>
+
+            <div id="destination-selection" class="hidden">
+                <div class="message bot">
+                    <strong>NUST Navigator:</strong> Great! Now where would you like to go?
+                </div>
+                <div id="destination-grid" class="location-grid"></div>
+            </div>
+
+            <div id="distance-option" class="hidden">
+                <div class="message bot">
+                    <strong>NUST Navigator:</strong> Would you like to see the shortest distance calculation?
+                </div>
+                <div class="input-area">
+                    <button id="yes-distance" class="btn btn-primary">Yes, show distance</button>
+                    <button id="no-distance" class="btn btn-secondary">No, just directions</button>
+                </div>
+            </div>
+
+            <div id="loading" class="hidden loading">
+                <div class="spinner"></div>
+                Calculating shortest path using Dijkstra's algorithm...
+            </div>
+
+            <div id="directions-result" class="hidden"></div>
+
+            <div id="continue-option" class="hidden">
+                <div class="message bot">
+                    <strong>NUST Navigator:</strong> Need directions to another location?
+                </div>
+                <div class="input-area">
+                    <button id="continue-yes" class="btn btn-primary">Yes, more directions</button>
+                    <button id="continue-no" class="btn btn-secondary">No, thank you</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
